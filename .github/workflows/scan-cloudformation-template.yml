@@ -1,0 +1,31 @@
+name: Scan CloudFormation Template
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: AWS Sustainability Scanner GitHub Action
+        # You may pin to the exact commit or the version.
+        # uses: aws-actions/sustainability-scanner@f29275aa264da97e6e1f1cda9502554739e91ad9
+        uses: aws-actions/sustainability-scanner@v1
+        with:
+          # File path of the CloudFormation template to be scanned
+          file: # optional
+          # Directory path with CloudFormation files to be scanned
+          directory: # optional, default is .
+          # CDK stack name to be scanned
+          stack_name: # optional
+          # File path to extend set of rules
+          rules_file: # optional
+          # Fail the action if any sustainability improvement is identified
+          fail_on_findings: # optional, default is false
+          # Fail the action if the total sustainability score exceeds this value (higher scores mean more improvements to apply)
+          max_score_threshold: # optional
